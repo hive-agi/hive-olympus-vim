@@ -3,7 +3,7 @@
  ;; hive-vim is unpublished: develop with the untracked local.deps.edn
  ;;   clojure -Sdeps "$(cat local.deps.edn)" -M:test
  :deps {org.clojure/clojure {:mvn/version "1.12.6"}
-        io.github.hive-agi/hive-olympus {:mvn/version "0.1.12"}}
+        io.github.hive-agi/hive-olympus {:mvn/version "0.2.4"}}
 
  :aliases
  {:test {:extra-paths ["test"]
@@ -13,5 +13,12 @@
   ;; Real-Vim check: needs hive-vim (local.deps.edn), vim and tmux.
   ;;   clojure -Sdeps "$(cat local.deps.edn)" -M:dev -m hive-olympus-vim.vim-e2e
   :dev {:extra-paths ["dev"]
-        :extra-deps {io.github.hive-agi/hive-vessel {:mvn/version "0.1.18"}}
-        :jvm-opts ["-Xmx1g"]}}}
+        :extra-deps {io.github.hive-agi/hive-vessel {:mvn/version "0.2.3"}}
+        :jvm-opts ["-Xmx1g"]}
+
+  ;; Release tasks (clojure -T:build <task>): coordinates in version.edn,
+  ;; the version floor in VERSION. release.yml drives verify-license, bump
+  ;; and deploy.
+  :build {:deps {io.github.hive-agi/hive-build {:mvn/version "0.3.5"}}
+          :jvm-opts ["-Xmx1g"]
+          :ns-default hive-build.api}}}
