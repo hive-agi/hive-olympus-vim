@@ -3,7 +3,7 @@ name: test
 # The hermetic suite only. It resolves entirely from Clojars, so it runs on a
 # clean checkout with no sibling working trees present.
 #
-# Not gated: the :dev real-Vim e2e. hive-vim is unpublished, so the stub-fidelity check announces a SKIP in this run rather than passing silently. No release job; the brick is a manifest with no src/.
+# Not gated: the :dev real-Vim e2e. hive-vim is unpublished, so the stub-fidelity check announces a SKIP in this run rather than passing silently. Publishing is release.yml's job: this brick is a manifest with no src/, released to Clojars as a resources-only jar.
 on:
   push:
     branches: [main]
